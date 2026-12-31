@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JI Resource Center - Basic AI Course</title>
+<style>
+body{font-family:Arial;margin:0;background:#eef3ff;text-align:center}
+.box{max-width:480px;margin:auto;padding:20px}
+h1{color:#123a8f;font-size:26px}h2{color:#b8860b}
+button{background:#123a8f;color:#fff;border:0;padding:15px 25px;margin:8px;border-radius:12px;font-size:18px;width:90%}
+.card{background:#fff;border-radius:16px;padding:20px;margin:15px 0;box-shadow:0 2px 8px #ccc}
+input{padding:14px;font-size:18px;width:85%;border-radius:10px;border:1px solid #999}
+.hidden{display:none}.star{font-size:30px}
+</style></head><body><div class="box">
+<div id="home">
+<h1>Welcome to JI Resource Center</h1><h2>Basic AI Course</h2>
+<p>3 Months Course<br>Urdu / English</p>
+<div class="card"><b>Month 1: AI ki ABC</b><br><br>
+Lesson 1: Computer kya hai?<br>Lesson 2: Mobile kya hai?<br>
+Lesson 3: Internet kya hai?<br>Lesson 4: AI kya hai?</div>
+<button onclick="show('lesson')">Start Lesson 1</button>
+</div>
+<div id="lesson" class="hidden">
+<h1>Lesson 1</h1><h2>Computer kya hai?<br>What is a Computer?</h2>
+<div class="card"><p>Computer aik machine hai.<br>Computer tasveer dikhata hai, awaz sunata hai, sawal ka jawab deta hai.<br>Mobile ke andar bhi chota computer hai.</p>
+<p>A computer is a machine.<br>It shows pictures, plays sound and answers questions.<br>Your mobile also has a small computer.</p></div>
+<button onclick="show('quiz')">Quiz Start Karo</button>
+</div>
+<div id="quiz" class="hidden">
+<h1>Quiz</h1><h2>Computer kya hai?</h2>
+<button onclick="right()">Machine</button>
+<button onclick="wrong()">Janwar / Animal</button>
+<button onclick="wrong()">Khana / Food</button>
+<p id="msg"></p>
+</div>
+<div id="cert" class="hidden">
+<h1>Shabash!</h1><div class="star">⭐⭐⭐</div>
+<p>Lesson 1 Complete</p>
+<input id="name" placeholder="Apna naam likho / Your name">
+<button onclick="makeCert()">Certificate Banao</button>
+<div id="paper" class="card hidden">
+<h2>JI RESOURCE CENTER</h2><h1>Certificate of Completion</h1>
+<p>This is proudly presented to</p><h2 id="cname"></h2>
+<p>for successfully completing the Basic AI Course</p>
+<p>Inderyas Younas<br>Chief Executive Officer</p>
+<p>JI Resource Center<br>SECP Registered</p>
+<p>Jordan Inderyas<br>Human Resources</p>
+</div></div></div>
+<script>
+function show(id){['home','lesson','quiz','cert'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function right(){show('cert')}
+function wrong(){document.getElementById('msg').innerText='Dobara try karo / Try again'}
+function makeCert(){document.getElementById('cname').innerText=document.getElementById('name').value;document.getElementById('paper').classList.remove('hidden')}
+</script></body></html>
